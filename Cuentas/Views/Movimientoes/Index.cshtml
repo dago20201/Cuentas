@@ -1,0 +1,77 @@
+﻿@model IEnumerable<Cuentas.Models.Cuentas.Models.Movimiento>
+
+@{
+    ViewData["Title"] = "Movimientos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="fw-bold mb-0">Movimientos</h4>
+        <small class="text-muted">Listado de movimientos registrados</small>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary btn-sm">
+        Nuevo
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle shadow-sm rounded-4 overflow-hidden">
+        <thead class="table-light">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Tipo)</th>
+                <th>@Html.DisplayNameFor(model => model.Concepto)</th>
+                <th class="text-end">@Html.DisplayNameFor(model => model.Monto)</th>
+                <th>@Html.DisplayNameFor(model => model.Fecha)</th>
+                <th class="text-center">@Html.DisplayNameFor(model => model.IdCuenta)</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <span class="badge @(item.Tipo == 1 ? "bg-success" : "bg-danger")">
+                            @item.Tipo
+                        </span>
+                    </td>
+
+                    <td>
+                        @item.Concepto
+                    </td>
+
+                    <td class="text-end fw-semibold">
+                        @item.Monto
+                    </td>
+
+                    <td>
+                        @item.Fecha.ToString("dd/MM/yyyy")
+                    </td>
+
+                    <td class="text-center">
+                        @item.IdCuenta
+                    </td>
+
+                    <td class="text-center text-nowrap">
+                        <div class="btn-group btn-group-sm">
+                            <a asp-action="Edit" asp-route-id="@item.Id"
+                               class="btn btn-outline-success">
+                                Editar
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.Id"
+                               class="btn btn-outline-primary">
+                                Detalles
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.Id"
+                               class="btn btn-outline-danger">
+                                Borrar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

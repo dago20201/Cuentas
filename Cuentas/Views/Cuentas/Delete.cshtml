@@ -1,0 +1,59 @@
+﻿@model Cuentas.Models.Cuenta
+
+@{
+    ViewData["Title"] = "Delete";
+}
+<div class="d-flex flex-column align-items-center">
+    <h2 class="card-title text-center mb-4 text-white bg-primary p-2 rounded">
+            Borrar
+    </h2>
+
+<h3>
+    ¿Estás seguro de que quieres eliminar esto?
+    
+</h3>
+<div>
+    <h4>Cuenta</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.numero)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.numero)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.descripcion)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.descripcion)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.creditos)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.creditos)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.debitos)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.debitos)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.balance)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.balance)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Borrar" class="btn btn-danger" /> |
+        <a asp-action="Index" class="btn btn-outline-primary">
+            Volver a la lista de Registros
+        </a>
+    </form>
+</div>
+</div>

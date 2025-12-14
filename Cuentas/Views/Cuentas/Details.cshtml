@@ -1,0 +1,59 @@
+﻿@model Cuentas.Models.Cuenta
+
+@{
+    ViewData["Title"] = "Details";
+}
+<div class="d-flex flex-column align-items-center">
+
+    <h2 class="card-title text-center mb-4 text-white bg-primary p-2 rounded">
+        Detalles
+    </h2>
+
+    <div>
+    <h4>Cuenta</h4>
+    <hr />
+        
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.numero)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.numero)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.descripcion)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.descripcion)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.creditos)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.creditos)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.debitos)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.debitos)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.balance)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.balance)
+        </dd>
+    </dl>
+</div>
+<div>
+    
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-outline-primary">
+        Editar
+    </a>
+    <a asp-action="Index" class="btn btn-outline-primary">
+        Volver a la lista de Registros
+    </a>
+</div>
+</div>
+

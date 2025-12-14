@@ -1,0 +1,70 @@
+﻿@model Cuentas.Models.Cuenta
+
+@{
+    ViewData["Title"] = "Editar";
+}
+<div class="d-flex align-items-center justify-content-center mb-4">
+    <div class="bg-primary bg-gradient text-white px-4 py-3 rounded-4 shadow-sm w-100 text-center">
+        <h2 class="mb-0 fw-semibold">
+            <i class="bi bi-pencil-square me-2"></i>
+            Editar Registro
+        </h2>
+        <small class="opacity-75">Actualiza la información de la cuenta</small>
+    </div>
+</div>
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="numero" class="form-label"></label>
+                    <input asp-for="numero" class="form-control" />
+                    <span asp-validation-for="numero" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="descripcion" class="form-label"></label>
+                    <input asp-for="descripcion" class="form-control" />
+                    <span asp-validation-for="descripcion" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="creditos" class="form-label"></label>
+                    <input asp-for="creditos" class="form-control" />
+                    <span asp-validation-for="creditos" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="debitos" class="form-label"></label>
+                    <input asp-for="debitos" class="form-control" />
+                    <span asp-validation-for="debitos" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="balance" class="form-label"></label>
+                    <input asp-for="balance" class="form-control" />
+                    <span asp-validation-for="balance" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    @if (Model.balance >= 0)
+                    {
+                        <input type="submit" value="Guardar" class="btn btn-outline-success" />
+                    }
+                    else
+                    {
+                        <span class="text-danger fw-bold">
+                            No se puede editar: el balance es negativo
+                        </span>
+                    }
+
+                    <a asp-action="Index" class="btn btn-outline-primary">Volver a la lista</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
